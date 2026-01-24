@@ -1,97 +1,143 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# 🚁 UAV Based Agricultural Monitoring App
 
-# Getting Started
+A React Native mobile application for precision agriculture using UAV technology with AI-powered monitoring and real-time analytics.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+---
 
-## Step 1: Start Metro
+## ✨ Key Features
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+### 🔍 **Detection & Monitoring**
+- **Water Theft Detection** - Using Lucas-Kanade optical flow algorithm
+- **Pest Detection** - HSV color-based detection system
+- **Water Stress Monitoring** - Crop health assessment
+- **Geofence Management** - Virtual boundaries for fields
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+### 📱 **Application Modules**
+- **Drone Control** -  drone management
+- **Dashboard** - analytics and reports
+- **Historical Data** - Pest, water stress, and theft history
 
-```sh
-# Using npm
-npm start
+### 🎨 **User Experience**
+- **Cross-Platform** - Works on both Android & iOS
+- **Modern UI/UX** - Clean and intuitive interface
+---
 
-# OR using Yarn
-yarn start
-```
+## 🚀 Quick Start Guide
 
-## Step 2: Build and run your app
+### **Step 1: Clone Repository**
+git clone https://github.com/fakiha30/UAV-Project.git
+cd UAV-Project
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+### **Step 2: Install Dependencies**
+npm install
+# or
+yarn install
 
-### Android
+### **Step 3: iOS Setup (Mac only)**
+cd ios
+pod install
+cd ..
 
-```sh
-# Using npm
-npm run android
+### **Step 4: Start Metro Bundler**
+npx react-native start
+# Keep this terminal open
 
-# OR using Yarn
-yarn android
-```
+### **Step 5: Run Application**
+# For Android
+npx react-native run-android
 
-### iOS
+# For iOS (Mac only)
+npx react-native run-ios
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+### **Technology Stack - Frontend (Mobile)**
+React Native CLI - Official CLI for native development
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+React Navigation - Stack & Tab navigation
 
-```sh
-bundle install
-```
+React Native WebView - OST map integration
 
-Then, and every time you update your native dependencies, run:
+Axios - API communication
 
-```sh
-bundle exec pod install
-```
+### **Technology Stack - Computer Vision & AI**
+Lucas-Kanade Algorithm - Optical flow for water theft detection
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+HSV Color Detection - Pest identification using color segmentation
 
-```sh
-# Using npm
-npm run ios
+OpenCV - Image processing backend
 
-# OR using Yarn
-yarn ios
-```
+### **Technology Stack - Backend Integration**
+Flask REST API - Python backend server
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+MySQL - Database
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+### **Configuration - Environment Setup**
+Create .env file:
 
-## Step 3: Modify your app
+API_BASE_URL=https://your-backend-api.com
 
-Now that you have successfully run the app, let's make changes!
+### **Configuration - Android Specific Setup**
+cd android
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+./gradlew clean
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+cd ..
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+### **Configuration - iOS Specific Setup**
+cd ios
 
-## Congratulations! :tada:
+pod deintegrate
 
-You've successfully run and modified your React Native App. :partying_face:
+pod install
 
-### Now what?
+cd ..
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+### **Troubleshooting - Common React Native CLI Issues**
+Metro Bundler Not Starting
 
-# Troubleshooting
+npx react-native start --reset-cache
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+Android Build Failed
 
-# Learn More
+cd android
 
-To learn more about React Native, take a look at the following resources:
+./gradlew clean
 
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+cd ..
+
+npx react-native run-android
+
+iOS Build Failed
+
+cd ios
+
+pod install --repo-update
+
+cd ..
+
+npx react-native run-ios
+
+
+### **Testing the App - Development Build**
+npx react-native run-android --variant=debug
+
+npx react-native run-ios --simulator="iPhone 14"
+
+
+### **Author**
+GitHub: @fakiha30
+
+Project: UAV Based Agricultural Monitoring App
+
+### **Acknowledgments**
+React Native Community for CLI tools and documentation
+
+OpenStreetMap for free mapping tiles
+
+OpenCV for computer vision algorithms
+
+Academic Advisors for guidance on agricultural requirements
+
+HSV & Lucas-Kanade algorithm 
+
+### **Support This Project**
+If this project helps in precision agriculture, give it a ⭐ on GitHub!
